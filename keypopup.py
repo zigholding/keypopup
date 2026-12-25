@@ -155,6 +155,8 @@ class ItemStore:
             else:
                 add(it, it)
 
+        candidates = []
+        paths_by_name = {}
         for w in self.cfg.watch:
             d = os.path.abspath(os.path.expanduser(str(w.get("dir", ""))))
             if not os.path.isdir(d):
@@ -186,11 +188,25 @@ class ItemStore:
                     else:
                         text = os.path.splitext(name)[0]
                     if text:
-                        found.append((os.path.getmtime(os.path.join(root, name)), text))
+                        path = os.path.join(root, name)
+                        relative = os.path.relpath(path, d).replace(os.sep, "/")
+                        found.append((os.path.getmtime(path), text, relative, path))
+                        paths_by_name.setdefault(text.casefold(), set()).add(os.path.normcase(path))
                 if not recursive:
                     break
-            for _, text in sorted(found, key=lambda x: -x[0]):  # 最近修改的排前面
-                add(text, template.replace("{text}", text))
+            for _, text, relative, path in sorted(found, key=lambda x: -x[0]):
+                candidates.append((template, text, relative, path))
+
+        paths_by_relative = {}
+        for _, text, relative, path in candidates:
+            if len(paths_by_name[text.casefold()]) > 1:
+                paths_by_relative.setdefault(relative.casefold(), set()).add(os.path.normcase(path))
+        for template, text, relative, path in candidates:
+            if len(paths_by_name[text.casefold()]) > 1:
+                text = relative
+                if len(paths_by_relative[relative.casefold()]) > 1:
+                    text = path.replace(os.sep, "/")
+            add(text, template.replace("{text}", text))
         return out
 
     def stop(self):
