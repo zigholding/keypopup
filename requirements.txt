@@ -1,0 +1,5 @@
+PyYAML
+pynput
+watchdog
+comtypes; sys_platform == "win32"
+python-xlib; sys_platform == "linux"

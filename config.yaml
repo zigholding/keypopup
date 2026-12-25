@@ -1,0 +1,21 @@
+trigger: "[["
+interval: 1.5
+position: caret
+paste_keys: [ctrl, v]
+font_size: 13
+max_visible: 10
+max_results: 10
+popup_initial_width: 340
+popup_max_width: 720
+copy_rule_hotkey: '<ctrl>+<alt>+<shift>+<f8>'
+
+window_mode: blacklist
+include_windows: []
+exclude_windows: []
+
+items:
+  - "[[示例笔记]]"
+  - label: "待办"
+    insert: "- [ ] "
+
+watch: []
