@@ -1,4 +1,4 @@
-# keypopup
+# Wiki Link Anywhere
 
 全局键盘监听 + 悬浮选择弹窗（Linux / X11）。
 
